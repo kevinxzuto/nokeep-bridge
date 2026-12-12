@@ -1,0 +1,20 @@
+{
+  "name": "nokeep-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI-compatible bridge for the nokeep.ai web app (subscription session based).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node test/smoke.mjs",
+    "test:edges": "node test/tool-edges.mjs",
+    "test:retry": "node test/tool-retry.mjs",
+    "test:all": "node test/tool-retry.mjs && node test/smoke.mjs && node test/tool-edges.mjs",
+    "whoami": "node scripts/whoami.mjs",
+    "probe-tools": "node scripts/probe-tools.mjs"
+  }
+}
