@@ -1,6 +1,8 @@
-<img src="icon.png" alt="nokeep-bridge icon: a cat standing on a bridge" width="128">
+<p align="center">
+  <img src="icon.png" alt="nokeep-bridge icon: a cat standing on a bridge" width="128">
+</p>
 
-# nokeep-bridge
+<h1 align="center">nokeep-bridge</h1>
 
 An unofficial, local OpenAI-compatible chat bridge for the [nokeep.ai](https://nokeep.ai) web application. It translates requests from clients such as OpenCode and OmniRoute to nokeep's web chat endpoint and converts the response back to the OpenAI chat format.
 
