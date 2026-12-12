@@ -65,6 +65,27 @@ Treat the token like a password. Never commit `.env`, `data/`, browser captures 
 
 Without a token, the bridge uses anonymous mode if `ALLOW_ANONYMOUS=1`. If a token is rejected, it falls back to anonymous only when allowed and logs a warning. Set `ALLOW_ANONYMOUS=0` to require a token. Check response headers and `/healthz`; availability and account entitlements are determined by nokeep.
 
+## Docker
+
+With Docker and Docker Compose available, copy the configuration and start the bridge:
+
+```bash
+cp .env.example .env
+# Edit .env: set a strong BRIDGE_KEY and, optionally, NOKEEP_TOKEN.
+docker compose up -d --build
+docker compose ps
+docker compose logs -f nokeep-bridge
+```
+
+This builds a Node 22 image without runtime dependencies and runs as a non-root user. Compose publishes port 8787 on host loopback only and stores anonymous identity state in the `bridge-data` named volume. It uses `NOKEEP_TOKEN` from `.env`; a host `data/token.txt` is not automatically mounted or copied. The existing host identity pool is separate from the container's volume. Set `BRIDGE_PORT` in `.env` or the Compose environment to change the host port; `PORT` and `HOST` inside the container remain fixed at `8787` and `0.0.0.0`.
+
+```bash
+curl -s http://127.0.0.1:8787/healthz -H 'Authorization: Bearer local'
+docker compose down
+```
+
+Use your configured `BRIDGE_KEY` instead of `local`. The image health check uses the same key. `docker compose down` keeps the named volume; removing the volume deletes the container's saved identity state. The image does not contain `.env` or local data, but environment variables may still be visible to users with Docker access. Choose a host port that is not already used by a local bridge.
+
 ## OpenCode
 
 For OpenCode V2, merge the following provider into your existing `opencode.json` or `opencode.jsonc` configuration (do not replace unrelated settings):
